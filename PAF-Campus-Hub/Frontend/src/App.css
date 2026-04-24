@@ -1,0 +1,76 @@
+.app-container {
+  min-height: 100vh;
+  background-color: #ffffff;
+}
+
+.main-layout {
+  display: flex;
+  padding-top: 70px;
+  min-height: calc(100vh - 70px);
+}
+
+.content-area {
+  flex: 1;
+  padding: 30px;
+  transition: margin-left 0.3s ease;
+  background-color: #ffffff;
+  min-height: calc(100vh - 70px);
+}
+
+.content-area.sidebar-open {
+  margin-left: 260px;
+}
+
+.content-area.sidebar-closed {
+  margin-left: 0;
+}
+
+@media (max-width: 768px) {
+  .content-area.sidebar-open,
+  .content-area.sidebar-closed {
+    margin-left: 0;
+  }
+  
+  .content-area {
+    padding: 20px;
+  }
+}
+
+/* Animation Keyframes */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}

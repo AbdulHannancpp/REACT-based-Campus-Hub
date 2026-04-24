@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- White Background -->
+  <rect width="100" height="100" fill="#ffffff"/>
+  
+  <!-- Main Blue Curved Shape (P shape) -->
+  <path d="M 15 10 Q 50 5, 85 25 Q 95 35, 95 50 Q 95 65, 85 75 Q 75 85, 60 85 L 60 70 Q 70 70, 77 62 Q 82 55, 82 50 Q 82 40, 75 33 Q 60 20, 35 22 L 35 90 L 15 90 Z" 
+        fill="#5b8ab8" 
+        opacity="0.95"/>
+  
+  <!-- Vertical Blue Bar (left side) -->
+  <rect x="15" y="10" width="20" height="80" fill="#4a7ba7"/>
+  
+  <!-- Globe in center -->
+  <g transform="translate(50, 35)">
+    <!-- Globe circle with gradient -->
+    <defs>
+      <radialGradient id="globeGrad" cx="30%" cy="30%">
+        <stop offset="0%" style="stop-color:#a8c5dd;stop-opacity:1" />
+        <stop offset="100%" style="stop-color:#5b8ab8;stop-opacity:1" />
+      </radialGradient>
+    </defs>
+    <circle cx="0" cy="0" r="12" fill="url(#globeGrad)" opacity="0.9"/>
+    
+    <!-- Globe grid lines -->
+    <ellipse cx="0" cy="0" rx="12" ry="12" fill="none" stroke="white" stroke-width="0.8" opacity="0.7"/>
+    <ellipse cx="0" cy="0" rx="12" ry="6" fill="none" stroke="white" stroke-width="0.6" opacity="0.6"/>
+    <ellipse cx="0" cy="0" rx="6" ry="12" fill="none" stroke="white" stroke-width="0.6" opacity="0.6"/>
+    <line x1="-12" y1="0" x2="12" y2="0" stroke="white" stroke-width="0.6" opacity="0.6"/>
+    <ellipse cx="0" cy="0" rx="9" ry="12" fill="none" stroke="white" stroke-width="0.5" opacity="0.5"/>
+    <ellipse cx="0" cy="0" rx="3" ry="12" fill="none" stroke="white" stroke-width="0.5" opacity="0.5"/>
+    
+    <!-- Globe highlight -->
+    <circle cx="-3" cy="-3" r="3" fill="white" opacity="0.4"/>
+  </g>
+  
+  <!-- PAF-IAST Text -->
+  <text x="50" y="68" 
+        font-family="Georgia, serif" 
+        font-size="11" 
+        font-weight="bold" 
+        text-anchor="middle" 
+        fill="#e67e4d">PAF-IAST</text>
+  
+  <!-- Skilling Pakistan Text (smaller, cursive style) -->
+  <text x="50" y="82" 
+        font-family="Georgia, cursive" 
+        font-size="7" 
+        font-style="italic"
+        text-anchor="middle" 
+        fill="#5b8ab8">Skilling Pakistan</text>
+</svg>

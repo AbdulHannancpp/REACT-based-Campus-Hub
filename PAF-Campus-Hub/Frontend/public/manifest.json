@@ -1,0 +1,70 @@
+{
+  "short_name": "PAF-IAST Hub",
+  "name": "PAF-IAST Campus Hub - Skilling Pakistan",
+  "description": "Comprehensive campus management platform for PAF-IAST including student information, event scheduling, hostel allocation, complaint tracking, and inventory management",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    },
+    {
+      "src": "favicon.ico",
+      "sizes": "64x64 32x32 24x24 16x16",
+      "type": "image/x-icon"
+    },
+    {
+      "src": "logo192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "logo512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#1a4d7a",
+  "background_color": "#ffffff",
+  "orientation": "portrait-primary",
+  "categories": ["education", "productivity", "utilities"],
+  "scope": "/",
+  "lang": "en-US",
+  "dir": "ltr",
+  "prefer_related_applications": false,
+  "related_applications": [],
+  "screenshots": [
+    {
+      "src": "screenshot1.png",
+      "type": "image/png",
+      "sizes": "540x720"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Dashboard",
+      "short_name": "Dashboard",
+      "description": "View your dashboard",
+      "url": "/dashboard",
+      "icons": [{ "src": "favicon.svg", "sizes": "192x192" }]
+    },
+    {
+      "name": "Events",
+      "short_name": "Events",
+      "description": "Browse campus events",
+      "url": "/events",
+      "icons": [{ "src": "favicon.svg", "sizes": "192x192" }]
+    },
+    {
+      "name": "Complaints",
+      "short_name": "Complaints",
+      "description": "Submit or track complaints",
+      "url": "/complaints",
+      "icons": [{ "src": "favicon.svg", "sizes": "192x192" }]
+    }
+  ]
+}

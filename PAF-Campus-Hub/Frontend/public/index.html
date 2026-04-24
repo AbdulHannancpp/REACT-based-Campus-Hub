@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1a4d7a" />
+    <meta
+      name="description"
+      content="PAF-IAST Campus Hub - A comprehensive platform for student information management, event scheduling, hostel allocation, complaint tracking, and more."
+    />
+    <meta name="author" content="PAF-IAST" />
+    <meta name="keywords" content="PAF-IAST, Campus Hub, Student Portal, University Management System" />
+    
+    <!-- Open Graph Meta Tags for Social Sharing -->
+    <meta property="og:title" content="PAF-IAST Campus Hub" />
+    <meta property="og:description" content="Comprehensive campus management platform for PAF-IAST" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="%PUBLIC_URL%/logo192.png" />
+    
+    <!-- Apple Touch Icon -->
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
+    <link rel="icon" type="image/svg+xml" href="%PUBLIC_URL%/favicon.svg" />
+    <!--
+      manifest.json provides metadata used when your web app is installed on a
+      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
+    -->
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+    
+    <!-- Google Fonts - Optional but recommended for better typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link 
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" 
+      rel="stylesheet" 
+    />
+    
+    <!--
+      Notice the use of %PUBLIC_URL% in the tags above.
+      It will be replaced with the URL of the `public` folder during the build.
+      Only files inside the `public` folder can be referenced from the HTML.
+
+      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
+      work correctly both with client-side routing and a non-root public URL.
+      Learn how to configure a non-root public URL by running `npm run build`.
+    -->
+    <title>PAF-IAST Campus Hub - Student Portal</title>
+    
+    <style>
+      /* Preloader Styles */
+      #preloader {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #1a4d7a 0%, #2563a8 100%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        transition: opacity 0.5s ease, visibility 0.5s ease;
+      }
+      
+      #preloader.hidden {
+        opacity: 0;
+        visibility: hidden;
+      }
+      
+      .preloader-logo {
+        font-size: 3rem;
+        color: white;
+        font-weight: 700;
+        margin-bottom: 2rem;
+        animation: pulse 2s ease-in-out infinite;
+      }
+      
+      .preloader-spinner {
+        width: 50px;
+        height: 50px;
+        border: 4px solid rgba(255, 255, 255, 0.3);
+        border-top-color: #f5b041;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+      
+      .preloader-text {
+        color: rgba(255, 255, 255, 0.9);
+        margin-top: 1.5rem;
+        font-size: 1rem;
+        font-weight: 500;
+        letter-spacing: 2px;
+      }
+      
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+      
+      @keyframes pulse {
+        0%, 100% { transform: scale(1); opacity: 1; }
+        50% { transform: scale(1.05); opacity: 0.8; }
+      }
+      
+      /* Prevent flash of unstyled content */
+      #root {
+        opacity: 0;
+        animation: fadeIn 0.5s ease forwards;
+        animation-delay: 0.3s;
+      }
+      
+      @keyframes fadeIn {
+        to { opacity: 1; }
+      }
+      
+      /* No JavaScript fallback */
+      noscript {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #1a4d7a;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 2rem;
+        z-index: 10000;
+      }
+      
+      noscript div {
+        max-width: 500px;
+      }
+      
+      noscript h1 {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+      }
+      
+      noscript p {
+        font-size: 1.1rem;
+        line-height: 1.6;
+      }
+    </style>
+  </head>
+  <body>
+    <noscript>
+      <div>
+        <h1>⚠️ JavaScript Required</h1>
+        <p>
+          PAF-IAST Campus Hub requires JavaScript to be enabled in your browser.
+          Please enable JavaScript and refresh the page to continue.
+        </p>
+      </div>
+    </noscript>
+    
+    <!-- Preloader -->
+    <div id="preloader">
+      <div class="preloader-logo">🎓 PAF-IAST</div>
+      <div class="preloader-spinner"></div>
+      <div class="preloader-text">LOADING CAMPUS HUB</div>
+    </div>
+    
+    <!-- React App Root -->
+    <div id="root"></div>
+    
+    <!--
+      This HTML file is a template.
+      If you open it directly in the browser, you will see an empty page.
+
+      You can add webfonts, meta tags, or analytics to this file.
+      The build step will place the bundled scripts into the <body> tag.
+
+      To begin the development, run `npm start` or `yarn start`.
+      To create a production bundle, use `npm run build` or `yarn build`.
+    -->
+    
+    <script>
+      // Hide preloader when page is fully loaded
+      window.addEventListener('load', function() {
+        setTimeout(function() {
+          const preloader = document.getElementById('preloader');
+          if (preloader) {
+            preloader.classList.add('hidden');
+            setTimeout(function() {
+              preloader.style.display = 'none';
+            }, 500);
+          }
+        }, 1000); // Show preloader for at least 1 second
+      });
+      
+      // Fallback: Hide preloader after 5 seconds regardless
+      setTimeout(function() {
+        const preloader = document.getElementById('preloader');
+        if (preloader && !preloader.classList.contains('hidden')) {
+          preloader.classList.add('hidden');
+          setTimeout(function() {
+            preloader.style.display = 'none';
+          }, 500);
+        }
+      }, 5000);
+    </script>
+  </body>
+</html>
